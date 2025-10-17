@@ -1,19 +1,22 @@
 ﻿Imports System.Collections.Generic
 Imports System.Linq
+Imports System.Threading.Tasks
 
 Public Class TestService
     Implements ITestService
 
     Public Function TestFunction() As Integer Implements ITestService.TestFunction
-        Dim list1 = New List(Of Integer) From {0, 1, 2, 3, 4, 5, 6, 7, 8 ,9, 10}
-        Dim list2 = New List(Of Integer) From {0, 1, 2, 3, 4, 5, 6, 7, 8 ,9, 10}
-
-        While list2.Count > 0
-            Dim test = list1.Where(Function(x) list2.Any(Function(y) x > y)).ToList()
-
-            list2.RemoveAt(0)
-        End While
-
-        Return 8
+        Dim test = 2
+        
+        TestAsync.GetAwaiter().GetResult()
+        
+        Dim test2 = 3
+    End Function
+    
+    Public Shared Async Function TestAsync() As Task(Of Integer)
+        Await Task.Delay(3000)
+        Dim test = 1
+        Return 42
+        
     End Function
 End Class
