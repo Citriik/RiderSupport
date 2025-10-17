@@ -1,0 +1,1 @@
+<%@ Application Codebehind="Global.asax.vb" Inherits="RiderSupportVB.Global_asax" Language="VB" %>
